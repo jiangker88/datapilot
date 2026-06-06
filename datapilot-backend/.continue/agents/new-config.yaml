@@ -1,0 +1,47 @@
+name: DataPilot-Config
+version: 1.0.0
+schema: v1
+
+models:
+  # 💬 聊天与重构模型（用于侧边栏对话、代码解释、Ctrl+J 等）
+  - name: qwen3-coder-30b-a3b-instruct
+    provider: openai
+    model: qwen3-coder-30b-a3b-instruct
+    # ⚠️ 请将下方的 apiBase 更改为你的 API 提供商给出的实际基础 URL（通常以 /v1 结尾）
+    apiBase: https://dashscope.aliyuncs.com/compatible-mode/v1
+    requestOptions:
+      headers:
+        Authorization: Bearer sk-e53a3fdcce674b19a33b0d031e3eea87
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      temperature: 0.5   # 较低的随机性，保证生成的 Java/SQL 代码足够严谨
+      maxTokens: 4096    # 给大模型足够的吐代码空间
+
+  # ⌨️ 自动补全模型（当你敲代码时，按 Tab 键自动触发）
+  - name: qwen3-coder-autocomplete
+    provider: openai
+    model: qwen3-coder-30b-a3b-instruct
+    apiBase: https://dashscope.aliyuncs.com/compatible-mode/v1
+    requestOptions:
+      headers:
+        Authorization: Bearer sk-e53a3fdcce674b19a33b0d031e3eea87
+    roles:
+      - autocomplete
+    autocompleteOptions:
+      debounceDelay: 250    # 手指停下 250 毫秒后自动触发补全，体验极佳
+      maxPromptTokens: 1024
+      onlyMyCode: true       # 仅参考你当前项目内的上下文
+
+rules:
+  - "你现在是一位精通企业级 Java (Spring Boot 3.x) 和 Vue 3 的顶级架构师。"
+  - "在生成 Java 代码时，请务必保证健壮性，遵循阿里巴巴 Java 开发规范。"
+  - "在生成前后端交互逻辑时，默认采用现代的异步和流式响应机制（如 SSE）。"
+
+context:
+  - provider: file
+  - provider: code
+  - provider: diff
+  - provider: terminal
