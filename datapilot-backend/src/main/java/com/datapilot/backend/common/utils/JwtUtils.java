@@ -18,12 +18,13 @@ public class JwtUtils {
 
     private static final long EXPIRATION_TIME = 7 * 24 * 60 * 60 * 1000; // 7天
 
-    public String generateToken(String username) {
+    public String generateToken(Long userId, String username) {
         SecretKey key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         Date now = new Date();
         Date expiryDate = new Date(now.getTime() + EXPIRATION_TIME);
 
         return Jwts.builder()
+                .claim("userId", userId)
                 .subject(username)
                 .issuedAt(now)
                 .expiration(expiryDate)
@@ -31,15 +32,14 @@ public class JwtUtils {
                 .compact();
     }
 
-    public String validateToken(String token) {
+    public Claims validateToken(String token) {
         try {
             SecretKey key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
-            Claims claims = Jwts.parser()
+            return Jwts.parser()
                     .verifyWith(key)
                     .build()
                     .parseSignedClaims(token)
                     .getPayload();
-            return claims.getSubject();
         } catch (Exception e) {
             throw new RuntimeException("Token无效或已过期");
         }

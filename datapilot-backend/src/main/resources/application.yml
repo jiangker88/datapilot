@@ -2,11 +2,21 @@ server:
   port: 8080
 
 spring:
+  servlet:
+    multipart:
+      enabled: true        # 明确启用 multipart 处理，Spring Boot 默认即开启
+      max-file-size: 10MB  # 根据你的文件大小合理设置
+      max-request-size: 10MB
+      resolve-lazily: false   # 关键：设置为 false，让 Spring 在请求开始时立即解析
+
   datasource:
-    url: jdbc:mysql://localhost:3306/datapilot?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+    url: jdbc:mysql://localhost:3306/datapilot?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf-8
     username: datapilot
     password: datapilot123
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
 
 mybatis-plus:
   global-config:
@@ -18,4 +28,16 @@ mybatis-plus:
     map-underscore-to-camel-case: true
 
 jwt:
-  secret: datapilot_secret_key_2026
+  secret: my-very-long-jwt-secret-key-2026-which-is-32+bytes
+
+# ===== MinIO 配置（请填入实际值） =====
+minio:
+  endpoint: http://localhost:9000          # 根据实际地址修改
+  access-key: datapilot
+  secret-key: datapilot123
+  bucket-name: datapilot-bucket            # 你创建的 bucket 名称
+
+logging:
+  level:
+    com.datapilot.backend: DEBUG
+    io.minio: DEBUG

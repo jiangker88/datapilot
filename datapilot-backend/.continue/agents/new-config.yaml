@@ -4,9 +4,9 @@ schema: v1
 
 models:
   # 💬 聊天与重构模型（用于侧边栏对话、代码解释、Ctrl+J 等）
-  - name: qwen3-coder-30b-a3b-instruct
+  - name: qwen3-30b-a3b
     provider: openai
-    model: qwen3-coder-30b-a3b-instruct
+    model: qwen3-30b-a3b
     # ⚠️ 请将下方的 apiBase 更改为你的 API 提供商给出的实际基础 URL（通常以 /v1 结尾）
     apiBase: https://dashscope.aliyuncs.com/compatible-mode/v1
     requestOptions:
@@ -23,7 +23,7 @@ models:
   # ⌨️ 自动补全模型（当你敲代码时，按 Tab 键自动触发）
   - name: qwen3-coder-autocomplete
     provider: openai
-    model: qwen3-coder-30b-a3b-instruct
+    model: qwen3-30b-a3b
     apiBase: https://dashscope.aliyuncs.com/compatible-mode/v1
     requestOptions:
       headers:

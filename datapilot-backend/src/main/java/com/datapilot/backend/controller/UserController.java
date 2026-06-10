@@ -47,7 +47,7 @@ public class UserController {
         }
 
         // 生成JWT token
-        String token = jwtUtils.generateToken(user.getUsername());
+        String token = jwtUtils.generateToken(user.getId(),user.getUsername());
         return Result.success(token);
     }
 

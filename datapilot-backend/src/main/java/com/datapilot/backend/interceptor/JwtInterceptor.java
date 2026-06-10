@@ -5,6 +5,7 @@ import com.datapilot.backend.common.result.Result;
 import com.datapilot.backend.common.utils.JwtUtils;
 import com.datapilot.backend.service.SysUserService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,12 +30,10 @@ public class JwtInterceptor implements HandlerInterceptor {
         if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
             String token = authorizationHeader.substring(7);
             try {
-                String username = jwtUtils.validateToken(token);
+                Claims claims = jwtUtils.validateToken(token);
                 // 根据用户名查询用户ID
-                Long userId = sysUserService.lambdaQuery()
-                        .eq(com.datapilot.backend.model.entity.SysUser::getUsername, username)
-                        .one()
-                        .getId();
+                Long userId = claims.get("userId", Long.class);
+                String username = claims.getSubject();  // 如果需要用户名
                 UserContext.setCurrentUser(userId);
                 return true;
             } catch (RuntimeException e) {

@@ -20,6 +20,7 @@ public class SysUser {
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
+    @TableField("is_deleted")   // 指定数据库列名为 is_deleted
     @TableLogic
     private Integer deleted;
 }
